@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="900" height="600" fill="#ffffff"/>
+  <text x="450" y="28" font-size="20" font-weight="bold" text-anchor="middle" fill="#222">Onion Architecture</text>
+
+  <!-- rings: outermost first -->
+  <circle cx="280" cy="310" r="260" fill="#fde2e2" stroke="#c0392b" stroke-width="2"/>
+  <circle cx="280" cy="310" r="200" fill="#fff3cd" stroke="#b7950b" stroke-width="2"/>
+  <circle cx="280" cy="310" r="140" fill="#d4edda" stroke="#1e8449" stroke-width="2"/>
+  <circle cx="280" cy="310" r="80"  fill="#cfe2ff" stroke="#2457a6" stroke-width="2"/>
+
+  <!-- ring labels -->
+  <text x="280" y="70"  font-size="15" font-weight="bold" text-anchor="middle" fill="#7b241c">Infrastructure / UI / Tests</text>
+  <text x="280" y="130" font-size="15" font-weight="bold" text-anchor="middle" fill="#7d6608">Application Services</text>
+  <text x="280" y="190" font-size="15" font-weight="bold" text-anchor="middle" fill="#145a32">Domain Services</text>
+  <text x="280" y="305" font-size="15" font-weight="bold" text-anchor="middle" fill="#1b3a73">Domain</text>
+  <text x="280" y="325" font-size="15" font-weight="bold" text-anchor="middle" fill="#1b3a73">Model</text>
+
+  <!-- dependency direction -->
+  <text x="280" y="590" font-size="13" text-anchor="middle" fill="#444">Dependencies point INWARD (outer rings know inner rings, never the reverse)</text>
+
+  <!-- legend -->
+  <text x="570" y="90" font-size="16" font-weight="bold" fill="#222">Map to our repo</text>
+
+  <rect x="570" y="110" width="16" height="16" fill="#cfe2ff" stroke="#2457a6"/>
+  <text x="594" y="123" font-size="13" font-weight="bold" fill="#222">Domain Model</text>
+  <text x="594" y="141" font-size="12" fill="#444">EC.Domain: Case, Customer, Address,</text>
+  <text x="594" y="157" font-size="12" fill="#444">BaseEntity, ValueObjects</text>
+
+  <rect x="570" y="185" width="16" height="16" fill="#d4edda" stroke="#1e8449"/>
+  <text x="594" y="198" font-size="13" font-weight="bold" fill="#222">Domain Services</text>
+  <text x="594" y="216" font-size="12" fill="#444">EC.Domain: Repositories (interfaces),</text>
+  <text x="594" y="232" font-size="12" fill="#444">Events, domain rules</text>
+
+  <rect x="570" y="260" width="16" height="16" fill="#fff3cd" stroke="#b7950b"/>
+  <text x="594" y="273" font-size="13" font-weight="bold" fill="#222">Application Services</text>
+  <text x="594" y="291" font-size="12" fill="#444">EC.Application: handlers (use cases),</text>
+  <text x="594" y="307" font-size="12" fill="#444">ICaseReadService, DTOs, behaviors</text>
+  <text x="594" y="323" font-size="12" fill="#444">(Onion would use CaseService classes)</text>
+
+  <rect x="570" y="351" width="16" height="16" fill="#fde2e2" stroke="#c0392b"/>
+  <text x="594" y="364" font-size="13" font-weight="bold" fill="#222">Infrastructure / UI / Tests</text>
+  <text x="594" y="382" font-size="12" fill="#444">EC.Persistance (EF, Repository,</text>
+  <text x="594" y="398" font-size="12" fill="#444">CaseReadService, UnitOfWork),</text>
+  <text x="594" y="414" font-size="12" fill="#444">EC.Infrastructure, EC.Message,</text>
+  <text x="594" y="430" font-size="12" fill="#444">EC.Api (controllers), Gateway</text>
+</svg>

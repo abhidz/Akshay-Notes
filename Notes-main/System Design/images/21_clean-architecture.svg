@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="900" height="600" fill="#ffffff"/>
+  <text x="450" y="28" font-size="20" font-weight="bold" text-anchor="middle" fill="#222">Clean Architecture</text>
+
+  <!-- rings: outermost first -->
+  <circle cx="280" cy="310" r="260" fill="#fde2e2" stroke="#c0392b" stroke-width="2"/>
+  <circle cx="280" cy="310" r="200" fill="#fff3cd" stroke="#b7950b" stroke-width="2"/>
+  <circle cx="280" cy="310" r="140" fill="#d4edda" stroke="#1e8449" stroke-width="2"/>
+  <circle cx="280" cy="310" r="80"  fill="#cfe2ff" stroke="#2457a6" stroke-width="2"/>
+
+  <!-- ring labels -->
+  <text x="280" y="70"  font-size="15" font-weight="bold" text-anchor="middle" fill="#7b241c">Frameworks &amp; Drivers</text>
+  <text x="280" y="130" font-size="15" font-weight="bold" text-anchor="middle" fill="#7d6608">Interface Adapters</text>
+  <text x="280" y="190" font-size="15" font-weight="bold" text-anchor="middle" fill="#145a32">Use Cases</text>
+  <text x="280" y="315" font-size="15" font-weight="bold" text-anchor="middle" fill="#1b3a73">Entities</text>
+
+  <!-- dependency direction -->
+  <text x="280" y="590" font-size="13" text-anchor="middle" fill="#444">Dependencies point INWARD (outer rings know inner rings, never the reverse)</text>
+
+  <!-- legend -->
+  <text x="570" y="90" font-size="16" font-weight="bold" fill="#222">Map to our repo</text>
+
+  <rect x="570" y="110" width="16" height="16" fill="#cfe2ff" stroke="#2457a6"/>
+  <text x="594" y="123" font-size="13" font-weight="bold" fill="#222">Entities</text>
+  <text x="594" y="141" font-size="12" fill="#444">EC.Domain: Case, Customer, Address,</text>
+  <text x="594" y="157" font-size="12" fill="#444">BaseEntity, ValueObjects, Events,</text>
+  <text x="594" y="173" font-size="12" fill="#444">Repositories (interfaces/ports)</text>
+
+  <rect x="570" y="201" width="16" height="16" fill="#d4edda" stroke="#1e8449"/>
+  <text x="594" y="214" font-size="13" font-weight="bold" fill="#222">Use Cases</text>
+  <text x="594" y="232" font-size="12" fill="#444">EC.Application: MediatR handlers</text>
+  <text x="594" y="248" font-size="12" fill="#444">(CreateCase, GetCaseById...),</text>
+  <text x="594" y="264" font-size="12" fill="#444">ICaseReadService (read port), DTOs,</text>
+  <text x="594" y="280" font-size="12" fill="#444">CachingBehavior</text>
+
+  <rect x="570" y="308" width="16" height="16" fill="#fff3cd" stroke="#b7950b"/>
+  <text x="594" y="321" font-size="13" font-weight="bold" fill="#222">Interface Adapters</text>
+  <text x="594" y="339" font-size="12" fill="#444">EC.Api controllers, Repository,</text>
+  <text x="594" y="355" font-size="12" fill="#444">CaseReadService, UnitOfWork,</text>
+  <text x="594" y="371" font-size="12" fill="#444">MassTransit consumers/publishers</text>
+
+  <rect x="570" y="399" width="16" height="16" fill="#fde2e2" stroke="#c0392b"/>
+  <text x="594" y="412" font-size="13" font-weight="bold" fill="#222">Frameworks &amp; Drivers</text>
+  <text x="594" y="430" font-size="12" fill="#444">EF Core, SQL Server, RabbitMQ,</text>
+  <text x="594" y="446" font-size="12" fill="#444">Redis, ASP.NET Core, YARP Gateway</text>
+</svg>
